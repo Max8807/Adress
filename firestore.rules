@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Products: Signed in users can read and write (for communal updates)
+    match /products/{ean} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(ean);
+    }
+
+    // Locations: Signed in users can read and write
+    match /locations/{code} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(code);
+    }
+
+    // Sessions: Signed in users can read and write
+    match /sessions/{sessionId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(sessionId);
+    }
+  }
+}

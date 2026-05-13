@@ -1,0 +1,7 @@
+{
+  "name": "WMS ScanPro",
+  "description": "Професійна система складського обліку та сканування",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

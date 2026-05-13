@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Product information including EAN and image",
+      "type": "object",
+      "properties": {
+        "ean": { "type": "string" },
+        "partNumber": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["ean", "partNumber", "name"]
+    },
+    "Location": {
+      "title": "Location",
+      "description": "Warehouse location/address",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["code", "name"]
+    },
+    "ScanSession": {
+      "title": "Scan Session",
+      "description": "A recording of scanned items at a specific location",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "locationCode": { "type": "string" },
+        "locationName": { "type": "string" },
+        "items": { "type": "array" }
+      },
+      "required": ["id", "timestamp", "locationCode", "locationName", "items"]
+    }
+  },
+  "firestore": {
+    "products": { "schema": "Product", "description": "Global product catalog" },
+    "locations": { "schema": "Location", "description": "Warehouse locations" },
+    "sessions": { "schema": "ScanSession", "description": "Completed scan sessions" }
+  }
+}
